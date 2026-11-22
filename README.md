@@ -32,7 +32,7 @@ The same code also runs under Node, one element at a time. That isn't faster tha
 npm install @geastack/parallel
 ```
 
-Compile your program with GeaStack (`@geastack/compiler` 1.0.29 or later). `gea build` loads the library's compiler plugin automatically from your dependencies. If you call the compiler directly, pass the plugin yourself:
+Compile your program with GeaStack (`@geastack/compiler` 1.0.36 or later, the package's peer dependency). `gea build` loads the library's compiler plugin automatically from your dependencies. If you call the compiler directly, pass the plugin yourself:
 
 ```sh
 geatsc compile src/main.ts --out-dir build --plugin node_modules/@geastack/parallel/plugin/index.mjs
@@ -77,6 +77,8 @@ const longest = par(words).mapReduce(
 To run two independent computations at once, use `join`:
 
 ```ts
+import { join } from '@geastack/parallel'
+
 const [left, right] = join(
   () => build(leftHalf),
   () => build(rightHalf)
@@ -195,11 +197,14 @@ Taking the geometric mean over the nine workloads, GeaStack at 20 threads is 23Ã
 ## Development
 
 ```sh
+npm install            # also installs @geastack/compiler, which the last two scripts use
 npm run build          # compile src/ to dist/
 npm test               # the library's behaviour under Node
-npm run test:refusals  # every unsafe program in test/refusals is refused, every fixture compiles (needs @geastack/compiler)
-npm run test:native    # builds each fixture natively at 1 and all threads, under TSan and ASan, and compares with Node (needs a Linux host with clang++)
+npm run test:refusals  # every unsafe program in test/refusals is refused, every fixture compiles
+npm run test:native    # builds each fixture natively at 1 and all threads, under TSan and ASan, and compares with Node (needs clang++)
 ```
+
+`test:native` takes a few minutes per fixture. `npm run test:native -- basics` runs one fixture; `--no-sanitizers` skips the TSan and ASan builds.
 
 ## License
 
