@@ -4,13 +4,13 @@
 // thread, and ThreadSanitizer and AddressSanitizer builds. Each run's stdout
 // must equal Node's.
 //
-//   node test/run-native.mjs [fixture...] [--host=dashwin-geastack] [--no-sanitizers]
+//   node test/run-native.mjs [fixture...] [--host=<ssh-host>] [--no-sanitizers]
 //
-// The C++ build runs remotely (GEA_PARALLEL_HOST, default `dashwin-geastack`,
-// reached as `ssh <host> 'wsl -d Ubuntu-24.04 -- bash -s'`), or on this machine
-// with --host=local and clang++ (on Windows, LLVM_ROOT or the LLVM install
-// directory when clang++ is not on PATH). clang has no ThreadSanitizer on
-// Windows, so a local Windows run builds the other variants and says so.
+// The C++ build runs on this machine with clang++ (on Windows, LLVM_ROOT or the
+// LLVM install directory when clang++ is not on PATH). clang has no
+// ThreadSanitizer on Windows, so a local Windows run builds the other variants
+// and says so. --host (or GEA_PARALLEL_HOST) runs the build on a remote WSL
+// host instead, reached as `ssh <host> 'wsl -d Ubuntu-24.04 -- bash -s'`.
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
@@ -21,7 +21,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)))
 const compilerCli = path.join(root, 'node_modules/@geastack/compiler/dist/cli.js')
 const argv = process.argv.slice(2)
 const option = (name, fallback) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback
-const host = option('host', process.env.GEA_PARALLEL_HOST ?? 'dashwin-geastack')
+const host = option('host', process.env.GEA_PARALLEL_HOST ?? 'local')
 const local = host === 'local'
 const windows = local && process.platform === 'win32'
 const sanitizers = !argv.includes('--no-sanitizers')

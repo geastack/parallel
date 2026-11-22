@@ -1,6 +1,6 @@
 {
   "name": "@geastack/parallel",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Multithreaded array operations for TypeScript programs compiled with GeaStack, inspired by Rayon.",
   "type": "module",
   "license": "Apache-2.0",
@@ -64,6 +64,7 @@
     "multicore"
   ],
   "devDependencies": {
+    "@geastack/compiler": "^1.0.36",
     "typescript": "^5.9.3"
   }
 }
