@@ -39,7 +39,7 @@
     "plugin": "./plugin/index.mjs"
   },
   "peerDependencies": {
-    "@geastack/compiler": "^1.0.36"
+    "@geastack/compiler": "^1.0.98"
   },
   "peerDependenciesMeta": {
     "@geastack/compiler": {
@@ -65,7 +65,7 @@
     "multicore"
   ],
   "devDependencies": {
-    "@geastack/compiler": "^1.0.36",
+    "@geastack/compiler": "^1.0.98",
     "typescript": "^5.9.3"
   }
 }
