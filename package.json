@@ -47,6 +47,7 @@
     }
   },
   "scripts": {
+    "ci:test": "npm run build && npm test && npm run test:refusals && npm run test:native",
     "build": "tsc -p tsconfig.json",
     "test": "node --test test/*.test.mjs",
     "test:refusals": "node test/run-refusals.mjs",
